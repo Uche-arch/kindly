@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import kindly from "./stuff/kindly.png";
-import logo from "./stuff/logo.ico"
+import logo from "./stuff/apple-touch-icon.png"
 import Image from "next/image";
 
 export default function Home() {
@@ -166,7 +166,9 @@ export default function Home() {
         <div style={dialogStyle}>
           <h2>Terms & Conditions</h2>
           <p>By using this platform, you agree to the following:</p>
-          <ol style={{ marginBottom: "12px" }}> <br />
+          <ol style={{ marginBottom: "12px" }}>
+            {" "}
+            <br />
             <li>Numbers are public and can be viewed and copied by anyone.</li>
             <li>Only submit numbers you own and have permission to share.</li>
             <li>We may remove abusive or suspicious numbers at any time.</li>
@@ -174,7 +176,8 @@ export default function Home() {
             <li>
               We are not responsible for how others use the numbers listed.
             </li>
-          </ol> <br />
+          </ol>{" "}
+          <br />
           <button onClick={agree1} style={Button}>
             I Agree
           </button>
@@ -215,14 +218,14 @@ export default function Home() {
       {/* Listing page */}
       {!showSplash && !dialog1 && !dialog2 && !loading && (
         <div>
-          <Image src={logo} alt="Kindly logo"/>
+          <Image src={logo} alt="Kindly logo" width={40} />
 
           <p style={{ marginBottom: "30px" }}>{currentTagline}</p>
-          {numbers.map((item, idx) => (
+          {[...numbers].reverse().map((item, idx) => (
             <div key={idx} style={numberItemStyle}>
               <img
                 src={logos[item.network]}
-                width={40}
+                width={38}
                 style={{ borderRadius: 50 }}
               />
               <span>{item.number}</span>
@@ -414,6 +417,7 @@ const addFormStyle = {
 
 const toastStyle = {
   position: "fixed",
+  width: "300px",
   bottom: 30,
   left: "50%",
   transform: "translateX(-50%)",
@@ -423,6 +427,7 @@ const toastStyle = {
   borderRadius: 6,
   fontSize: 15,
   zIndex: 5000,
+  textAlign: "center",
 };
 
 const Button = {
